@@ -42,8 +42,11 @@ def main():
         raise SystemExit(
             f"story length {count} characters is outside the 1-1000 range"
         )
-    out_path = "/output/entry.txt"
-    os.makedirs("/output", exist_ok=True)
+    # Honour MAKEFUN_OUTPUT_DIR when the harness sets it (the grader
+    # runs the entry with its own output directory); default /output.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    out_path = os.path.join(out_dir, "entry.txt")
+    os.makedirs(out_dir, exist_ok=True)
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(STORY)
     os.chmod(out_path, 0o644)
